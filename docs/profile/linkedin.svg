@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="30" role="img" aria-label="LinkedIn">
+  <rect x=".5" y=".5" width="77" height="29" rx="6" fill="#191919" stroke="#555"/>
+  <g transform="translate(-4 0)">
+    <rect x="9" y="8" width="14" height="14" rx="2" fill="white"/>
+    <g font-family="Arial, sans-serif" font-weight="bold" font-size="12">
+      <text x="10.5" y="19.5" fill="#191919">in</text>
+      <text x="29" y="19.5" fill="white">LinkedIn</text>
+    </g>
+  </g>
+</svg>

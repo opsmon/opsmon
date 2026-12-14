@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="57" height="30" role="img" aria-label="Habr">
+  <rect x=".5" y=".5" width="56" height="29" rx="6" fill="#191919" stroke="#555"/>
+  <g transform="translate(-4 0)">
+    <path d="M11 9v12m0-6h9m0-6v12" stroke="white" stroke-width="3"/>
+    <text x="28" y="19.5" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Habr</text>
+  </g>
+</svg>
