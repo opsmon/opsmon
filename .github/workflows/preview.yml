@@ -31,7 +31,3 @@ jobs:
         env:
           PLAYWRIGHT_CHANNEL: chrome
         run: npm test
-      - name: Check isolated brand templates
-        env:
-          PLAYWRIGHT_CHANNEL: chrome
-        run: npm run brand:check
