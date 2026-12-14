@@ -12,7 +12,7 @@
   let menuOpen = false,
     menuButton,
     active = "top";
-  const links = ["skills", "projects", "contact"];
+  const links = ["skills", "talks", "projects", "contact"];
   export function closeMenu() {
     menuOpen = false;
   }

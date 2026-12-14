@@ -4,12 +4,13 @@ const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL,
 await mkdir("docs/screenshots", { recursive: true });
 if (process.argv[2] === "social") {
   const page = await browser.newPage({
+    reducedMotion: "reduce",
     viewport: { width: 1200, height: 630 },
     deviceScaleFactor: 1,
   });
   await page.goto("http://127.0.0.1:4173/opsmon/?lang=en&theme=dark");
   await page.addStyleTag({ content: `
-    .header-controls, #main-nav, .actions, .hero-lead, .section { display: none; }
+    .header-controls, #main-nav, .actions, .proof, .byline span:last-child, .hero-lead, .section { display: none; }
     .site-header { border: 0; }
     .hero-inner { min-height: 554px; }
     .hero-copy { display: flex; flex-direction: column-reverse; }
@@ -30,6 +31,7 @@ for (const [name, width, height] of [
     ["ru", "light"],
   ]) {
     const page = await browser.newPage({
+      reducedMotion: "reduce",
       viewport: { width, height },
       deviceScaleFactor: 1,
     });

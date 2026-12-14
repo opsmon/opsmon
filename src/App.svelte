@@ -7,6 +7,9 @@
   import { sectionIds, isHome, navigateSection } from "./lib/navigation.js";
   import Header from "./components/Header.svelte";
   import Hero from "./components/Hero.svelte";
+  import Talks from "./components/Talks.svelte";
+  import { talks } from "./data/talks.js";
+  import { skills } from "./data/skills.js";
   import ProjectShowcase from "./components/ProjectShowcase.svelte";
   import StackExplorer from "./components/StackExplorer.svelte";
   import Contact from "./components/Contact.svelte";
@@ -14,6 +17,7 @@
   import NotFound from "./components/NotFound.svelte";
   import "./styles/tokens.css";
   import "./styles/global.css";
+  import "./styles/print.css";
   const base = import.meta.env.BASE_URL;
   let language = document.documentElement.lang === "ru" ? "ru" : "en";
   let theme = document.documentElement.dataset.theme;
@@ -28,7 +32,12 @@
     ...sectionIds.map((id) => ({
       label: d.sections[id],
       group: d.navigationGroup,
-      search: `${dictionaries.en.sections[id]} ${dictionaries.ru.sections[id]}`,
+      search: [
+        dictionaries.en.sections[id],
+        dictionaries.ru.sections[id],
+        ...(id === "skills" ? skills.flatMap(s => [s.title.en, s.title.ru, ...s.tools]) : []),
+        ...(id === "talks" ? talks.flatMap(t => [t.event.en, t.event.ru, t.title.en, t.title.ru]) : []),
+      ].join(" "),
       run: () => go(id),
     })),
     ...projects.flatMap((project) => [
@@ -168,8 +177,9 @@
   <NotFound {d} {base} />
 {:else}
   <main id="top" tabindex="-1">
-    <Hero {d} />
+    <Hero {d} {language} />
     <StackExplorer {d} {language} />
+    <Talks {d} {language} />
     <ProjectShowcase {d} {language} />
     <Contact {d} {copy} {copyState} />
   </main>

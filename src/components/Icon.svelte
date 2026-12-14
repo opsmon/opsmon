@@ -15,7 +15,13 @@
     close: "m5 5 14 14M5 19 19 5",
     external: "M5 19 19 5 M6 5h13v13",
     down: "M12 3v18m-7-7 7 7 7-7",
-    chevron: "m6 9 6 6 6-6",
+    network: "M9 3h6v6H9z M12 9v4M5 17v-4h14v4 M2 17h6v5H2z M16 17h6v5h-6z",
+    security: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6",
+    cloud: "M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13.6 1.5A4.3 4.3 0 0 1 18 19Z",
+    mail: "M2 5h20v14H2z M2 6l10 7 10-7",
+    download: "M12 3v13m-5-5 5 5 5-5 M3 16v5h18v-5",
+    mic: "M9 5a3 3 0 1 1 6 0v6a3 3 0 0 1-6 0z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4 M9 22h6",
+    play: "M6 3v18l14-9z",
     copy: "M9 9h12v12H9z M15 6V3H3v12h3",
   };
 </script>

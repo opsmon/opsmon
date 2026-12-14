@@ -14,6 +14,7 @@
       <button class="icon-button" aria-label={d.copy} title={d.copy} on:click={copy}><Icon name="copy" /></button>
     </div>
     <div class="links">
+      <a class="portfolio-link" href="https://opsmon.github.io/opsmon/">opsmon.github.io/opsmon</a>
       <a href={profile.github}>GitHub<Icon name="external" size={14} /></a>
       <a href={profile.linkedin}>LinkedIn<Icon name="external" size={14} /></a>
       <a href="https://habr.com/ru/users/opsmon/">Habr<Icon name="external" size={14} /></a>

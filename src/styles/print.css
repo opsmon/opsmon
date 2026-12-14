@@ -1,0 +1,59 @@
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+  :root, :root[data-theme] {
+    --font: Arial, sans-serif;
+    --text: #111;
+    --muted: #333;
+    --border: #ccc;
+    --bg: white;
+    --surface: white;
+    background: white;
+    color: #111;
+    font-size: 10pt;
+    color-scheme: light;
+  }
+  .site-header, .site-footer, .skip-link, .hero-inner::before, .stars, .actions,
+  .proof, .talk-art, .icon-button, .copy-feedback, svg { display: none; }
+  .shell { width: 100%; }
+  .hero { color: #111; background: none; border-width: 2px; }
+  .hero-inner { grid-template-columns: 1fr 30mm; min-height: 0; padding-bottom: 4mm; }
+  .hero-copy { padding: 0; }
+  .role, .byline, .hero-lead { font-size: 11pt; color: #222; }
+  .role::before { display: none; }
+  h1 { font-size: 30pt; margin: 5pt 0; }
+  .hero-lead { max-width: 94%; line-height: 1.4; }
+  .portrait { overflow: hidden; mask: none; align-self: center; border-radius: 50%; }
+  .section { padding: 4mm 0; }
+  h2 { font-size: 16pt; margin-bottom: 2mm; }
+  .stack, .talks-grid { display: block; margin: 0; }
+  .stack > div, .talk, .project {
+    display: grid;
+    grid-template-columns: 51mm 1fr;
+    gap: 2mm;
+    padding: 1.15mm 0;
+    border: 0;
+    background: none;
+    align-items: baseline;
+    overflow: visible;
+  }
+  h3, .talk h3 { margin: 0; }
+  #projects h2 { margin-bottom: 2mm; }
+  .stack h3 { margin: 0; }
+  h3, .talk h3, .event, .stack ul, .project p, .links, .source {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .event, h3 { font-weight: 600; }
+  .stack li:not(:last-child)::after { margin-inline: 3pt; }
+  .talk h3 a::after, .talk-actions { display: none; }
+  .subtitle { grid-column: 2; margin: -1mm 0 0; font-size: 10pt; }
+  .project { grid-template-columns: 51mm 1fr auto; }
+  #contributions { display: grid; grid-template-columns: 51mm 1fr; gap: 2mm; margin-top: 2mm; }
+  #contributions .links { margin: 0; }
+  .links { gap: 3pt 12pt; }
+  a { text-decoration: underline; text-underline-offset: 2pt; }
+  .contact-layout { margin: 0; }
+  .links .portfolio-link { display: inline; }
+  .email { font-size: 14pt; }
+  #contact { border: none; }
+}

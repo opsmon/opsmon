@@ -12,7 +12,7 @@ export const projects = [
     title: "macOS Engineering Setup",
     description: {
       en: "Set up Homebrew, Docker and Kubernetes tools on a new Mac.",
-      ru: "Автонастройка Homebrew, Docker и инструментов Kubernetes на Mac."
+      ru: "Настройка Homebrew, Docker и Kubernetes на Mac."
     },
     github: "https://github.com/opsmon/setup",
     demo: "https://opsmon.github.io/setup/"
@@ -21,7 +21,7 @@ export const projects = [
     title: "Travel Checklist",
     description: {
       en: "Share packing lists and save progress for each trip.",
-      ru: "Списки вещей для поездок с сохранением прогресса и доступом по ссылке."
+      ru: "Списки вещей для поездок с общим доступом по ссылке."
     },
     github: "https://github.com/opsmon/travel",
     demo: "https://opsmon.github.io/travel/"

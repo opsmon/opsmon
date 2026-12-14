@@ -8,7 +8,7 @@ The rest of the page follows the saved or system theme.
 - `src/i18n/index.js` contains page copy. Keep the English metadata in
   `index.html` in sync for crawlers that skip JavaScript.
 - `src/data/skills.js` groups tools by task. Each group's `tools` are visible
-  by default. The stack toggle reveals `more` across all six groups.
+  without any interaction. The command palette indexes all tools and talk titles.
 - `src/data/projects.js` and `src/data/contributions.js` provide public links.
 - `src/styles/tokens.css` sets the palette and bundles the Inter Latin and
   Cyrillic fonts. The license is in `src/assets/fonts/LICENSE`.
@@ -40,8 +40,14 @@ Start `node tests/server.mjs` after building. In a second terminal run:
 ```sh
 npm run screenshots
 node tests/capture.mjs social
+node tests/profile.mjs
 npm run build
 ```
+
+Regenerate both A4 profiles when changing the public content. The download
+links use the current page language. The print stylesheet shares the page
+content and preserves direct links to talks, projects and contacts.
+Star animation is disabled when reduced motion is requested.
 
 The screenshots in `docs/screenshots/final-*` cover desktop and mobile.
 The 1200×630 social preview is rendered from the English hero.

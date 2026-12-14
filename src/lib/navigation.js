@@ -1,4 +1,4 @@
-export const sectionIds = ["top", "skills", "projects", "contributions", "contact"];
+export const sectionIds = ["top", "skills", "talks", "projects", "contributions", "contact"];
 export function isHome(path, base) {
   return path === base || path === `${base}index.html`;
 }

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const url = "/opsmon/?lang=en&theme=dark";
-test("MLOps profile, visible core stack, additional tools and project links", async ({ page }) => {
+test("MLOps profile, fully visible MLOps and DevOps tools and project links", async ({ page }) => {
   await page.goto(url);
   await expect(page).toHaveTitle(/MLOps Engineer/);
   await expect(page.locator(".hero .role")).toHaveText("MLOps Engineer");
@@ -15,16 +15,20 @@ test("MLOps profile, visible core stack, additional tools and project links", as
   ]) {
     await expect(stack.getByText(tool, { exact: true })).toBeVisible();
   }
-  const expand = stack.getByRole("button");
-  await expand.focus();
-  await page.keyboard.press("Enter");
-  await expect(expand).toHaveAttribute("aria-expanded", "true");
-  await expect(stack.getByText("Kubeflow")).toBeVisible();
+  await expect(stack.getByRole("button")).toHaveCount(0);
   await page.getByRole("button", { name: /Choose language/ }).click();
   await expect(page).toHaveTitle(/MLOps-инженер/);
-  await expect(expand).toHaveText("Свернуть");
-  await expand.click();
-  await expect(stack.getByText("Kubeflow")).toHaveCount(0);
+  for (const tool of [
+    "Kubeflow", "Kubernetes", "Helm", "Kustomize", "containerd", "Argo CD",
+    "GitOps", "Ingress", "NGINX Ingress", "cert-manager", "ExternalDNS", "Istio",
+    "Linkerd", "Terraform", "OpenTofu", "Ansible", "Packer", "Bash", "Make",
+    "Prometheus", "Grafana", "Alertmanager", "Loki", "Tempo", "VictoriaMetrics",
+    "OpenTelemetry", "Sentry", "systemd", "Nginx", "HAProxy", "DNS", "TLS",
+    "Vault", "RBAC", "Network Policies", "Redis", "Temporal", "RabbitMQ",
+    "Kafka", "ClickHouse", "MinIO",
+  ]) {
+    await expect(stack.getByText(tool, { exact: true })).toBeVisible();
+  }
   for (const repo of ["kubectl-cheatsheet", "setup", "travel"]) {
     for (const href of [`https://opsmon.github.io/${repo}/`, `https://github.com/opsmon/${repo}`]) {
       await expect(page.locator(`#projects a[href="${href}"]`)).toBeVisible();
@@ -259,7 +263,7 @@ test("short laptop, reduced motion, and 200 percent page zoom", async ({
   ).toBe(true);
   await expect(page.locator("h1")).toBeVisible();
   await page.locator(".hero .primary").click();
-  await expect(page).toHaveURL(/#projects/);
+  await expect(page).toHaveURL(/#contact/);
 });
 
 test("bootstrap paints resolved preferences before the application loads", async ({
@@ -326,4 +330,49 @@ test("active navigation returns to the introduction after scrolling back", async
     "location",
   );
   await expect(page.locator("#main-nav [aria-current]")).toHaveCount(0);
+});
+
+test("talks, time-coded recording and searchable technologies", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(url);
+  await page.getByRole("link", { name: "DevOops 2026 speaker" }).click();
+  await expect(page).toHaveURL(/#talks$/);
+  const links = page.locator("#talks");
+  await expect(links.getByText("Speaker profile")).toHaveAttribute(
+    "href", "https://devoops.ru/archive/2026/persons/cb16fdf5ba6d4cdf92714ba20c82fc5b/",
+  );
+  await expect(links.getByText("Infrastructure Nomads")).toHaveAttribute(
+    "href", /devoops.ru\/archive\/2026\/talks\/20010666-/,
+  );
+  await expect(links.getByText("IncidentGPT in practice")).toHaveAttribute(
+    "href", "https://www.youtube.com/watch?v=ujaSxmIdkZk&t=1427s",
+  );
+  for (const [term, id] of [["ClearML", "skills"], ["Флант", "talks"]]) {
+    await page.getByRole("button", { name: "Quick navigation" }).click();
+    await page.getByRole("textbox").fill(term);
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#" + id)).toBeFocused();
+  }
+});
+
+test("downloadable profile follows language and stars respect reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(url);
+  const stars = page.locator(".stars i").first();
+  await expect(stars).toHaveCSS("animation-name", "twinkle");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(stars).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".meteor")).toHaveCSS("animation-name", "none");
+  for (const lang of ["EN", "RU"]) {
+    const link = page.locator(".hero a[download]");
+    const href = await link.getAttribute("href");
+    expect(href).toBe(`/opsmon/assets/Sergey-Frolov-${lang}.pdf`);
+    const response = await page.request.get(href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("application/pdf");
+    const pdf = (await response.body()).toString("latin1");
+    expect(pdf.startsWith("%PDF-")).toBe(true);
+    expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+    if (lang === "EN") await page.getByRole("button", { name: /Choose language/ }).click();
+  }
 });
