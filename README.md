@@ -13,10 +13,11 @@ I build ML pipelines, deploy models to Kubernetes and monitor data quality.
 | Model serving & LLMs | KServe, FastAPI, BentoML, Ray, Hugging Face, RAG, AIOps |
 | Containers | Kubernetes, Docker, Docker Compose, Helm, Kustomize, containerd, Ingress, NGINX Ingress |
 | CI/CD | Git, GitLab CI, Argo CD, GitOps, Bash, Make |
-| Infrastructure | Yandex Cloud, Terraform, OpenTofu, Ansible, Packer, Linux, systemd |
-| Observability | Prometheus Stack, Prometheus, Grafana, Alertmanager, Loki, Tempo, VictoriaMetrics, OpenTelemetry, Sentry |
-| Networking & security | Nginx, HAProxy, DNS, ExternalDNS, Istio, Linkerd, Vault, TLS, cert-manager, RBAC, Network Policies |
-| Data & messaging | PostgreSQL, S3, NFS, Redis, ClickHouse, MinIO, Kafka, RabbitMQ, Temporal |
+| Infrastructure | Terraform, Ansible, Linux, systemd |
+| Observability | Prometheus, Grafana, Langfuse, OpenSearch, Alertmanager, Loki, Tempo, VictoriaMetrics, OpenTelemetry, Sentry |
+| Networking | LiteLLM, Envoy AI Gateway, Nginx, HAProxy, DNS, ExternalDNS, Istio |
+| Security | Vault, TLS, cert-manager, RBAC, Network Policies |
+| Data & messaging | PostgreSQL, Qdrant, S3, NFS, Redis, ClickHouse, MinIO, Kafka, RabbitMQ, Temporal |
 
 ## Talks
 
@@ -33,4 +34,4 @@ I build ML pipelines, deploy models to Kubernetes and monitor data quality.
 
 ## Open source
 
-[IncidentGPT](https://github.com/opsmon/IncidentGPT) · [Kubernetes Docs](https://github.com/kubernetes/website) · [Yandex Cloud Docs](https://github.com/yandex-cloud/docs) · [Deckhouse Community](https://deckhouse.ru/community/)
+[IncidentGPT](https://github.com/opsmon/IncidentGPT) · [Kubernetes Docs](https://github.com/kubernetes/website) · [Deckhouse Community](https://deckhouse.ru/community/)

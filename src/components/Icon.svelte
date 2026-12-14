@@ -14,7 +14,6 @@
     menu: "M3 8h18M3 16h18",
     close: "m5 5 14 14M5 19 19 5",
     external: "M5 19 19 5 M6 5h13v13",
-    down: "M12 3v18m-7-7 7 7 7-7",
     network: "M9 3h6v6H9z M12 9v4M5 17v-4h14v4 M2 17h6v5H2z M16 17h6v5h-6z",
     security: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6",
     cloud: "M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13.6 1.5A4.3 4.3 0 0 1 18 19Z",

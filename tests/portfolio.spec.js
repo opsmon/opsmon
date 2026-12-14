@@ -9,19 +9,24 @@ test("MLOps profile, fully visible MLOps and DevOps tools and project links", as
   const stack = page.locator("#skills");
   for (const tool of [
     "Python", "Git", "Docker", "Docker Compose", "FastAPI", "MLflow",
-    "ClearML", "S3", "Yandex Cloud", "Prometheus Stack", "Evidently",
+    "ClearML", "S3", "Qdrant", "Langfuse", "OpenSearch", "Evidently",
     "Great Expectations", "Airflow", "PostgreSQL", "Linux", "GitLab CI",
     "CI/CD", "NFS", "KServe",
   ]) {
     await expect(stack.getByText(tool, { exact: true })).toBeVisible();
   }
+  const networking = stack.locator(".stack > div").filter({ hasText: "Networking" });
+  for (const tool of ["LiteLLM", "Envoy AI Gateway"]) {
+    await expect(networking.getByText(tool, { exact: true })).toBeVisible();
+  }
+  await expect(page.locator("main")).not.toContainText(/Linkerd|Prometheus Stack|OpenTofu|Packer|Yandex Cloud/);
   await expect(stack.getByRole("button")).toHaveCount(0);
   await page.getByRole("button", { name: /Choose language/ }).click();
   await expect(page).toHaveTitle(/MLOps-инженер/);
   for (const tool of [
     "Kubeflow", "Kubernetes", "Helm", "Kustomize", "containerd", "Argo CD",
     "GitOps", "Ingress", "NGINX Ingress", "cert-manager", "ExternalDNS", "Istio",
-    "Linkerd", "Terraform", "OpenTofu", "Ansible", "Packer", "Bash", "Make",
+    "Terraform", "Ansible", "Bash", "Make",
     "Prometheus", "Grafana", "Alertmanager", "Loki", "Tempo", "VictoriaMetrics",
     "OpenTelemetry", "Sentry", "systemd", "Nginx", "HAProxy", "DNS", "TLS",
     "Vault", "RBAC", "Network Policies", "Redis", "Temporal", "RabbitMQ",
@@ -335,7 +340,8 @@ test("active navigation returns to the introduction after scrolling back", async
 test("talks, full recording and searchable technologies", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(url);
-  await page.getByRole("link", { name: "DevOops 2026 speaker" }).click();
+  await expect(page.locator(".hero")).not.toContainText("DevOops");
+  await page.locator("#main-nav").getByRole("link", { name: "Talks" }).click();
   await expect(page).toHaveURL(/#talks$/);
   const links = page.locator("#talks");
   await expect(links.getByText("Speaker profile")).toHaveAttribute(

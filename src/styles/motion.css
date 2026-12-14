@@ -86,7 +86,7 @@
   .hero-copy h1 { animation-delay: 60ms; }
   .hero-lead { animation-delay: 110ms; }
   .actions { animation-delay: 160ms; }
-  .proof { animation-delay: 210ms; }
+  .hero-github { animation-delay: 210ms; }
   @keyframes rise {
     from { translate: 0 14px; }
     to { translate: 0; }

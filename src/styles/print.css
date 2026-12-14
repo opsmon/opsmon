@@ -13,7 +13,7 @@
     color-scheme: light;
   }
   .site-header, .site-footer, .skip-link, .hero-inner::before, .stars, .actions,
-  .proof, .talk-art, .icon-button, .copy-feedback, svg { display: none; }
+  .hero-github, .talk-art, .icon-button, .copy-feedback, svg { display: none; }
   .shell { width: 100%; }
   .hero { color: #111; background: none; border-width: 2px; }
   .hero-inner { grid-template-columns: 1fr 30mm; min-height: 0; padding-bottom: 4mm; }

@@ -97,15 +97,14 @@ svg { flex: none; }
   pointer-events: none;
 }
 .hero-copy { position: relative; padding-block: 62px; z-index: 1; }
-.byline, .role, .proof, .proof a {
+.byline, .role, .hero-github {
   display: flex;
   align-items: center;
 }
 .byline { gap: 15px; color: #bcbcbc; font-size: 15px; }
-.byline span + span, .proof a + a { border-left: 1px solid #505050; padding-left: 15px; }
-.proof { gap: 15px; margin-top: 24px; font-size: 14px; color: #ccc; }
-.proof a { gap: 7px; }
-.proof a:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+.byline span + span { border-left: 1px solid #505050; padding-left: 15px; }
+.hero-github { width: fit-content; gap: 7px; margin-top: 24px; font-size: 14px; color: #ccc; }
+.hero-github:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
 .role {
   display: flex;
   align-items: center;
@@ -269,7 +268,8 @@ h3 { font-size: 18px; line-height: 1.36; letter-spacing: -.025em; font-weight: 5
   .hero-inner { grid-template-columns: 1fr; text-align: center; }
   .hero-copy { padding: 45px 0 0; }
   h1 { font-size: clamp(36px, 11.65vw, 62px); margin: 14px 0; }
-  .byline, .proof, .actions { justify-content: center; }
+  .byline, .actions { justify-content: center; }
+  .hero-github { margin-inline: auto; }
   .role { font-size: 15px; }
   .role::before { display: none; }
   .hero-lead { font-size: 16px; max-width: 25em; margin-inline: auto; }
@@ -290,8 +290,6 @@ h3 { font-size: 18px; line-height: 1.36; letter-spacing: -.025em; font-weight: 5
 @media screen and (max-width: 375px) {
   .header-controls button { width: 36px; }
   .button { padding-inline: 10px; gap: 6px; font-size: 13px; }
-  .proof { font-size: 13px; gap: 8px; }
-  .proof a + a { padding-left: 8px; }
   .project .source svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

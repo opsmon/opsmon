@@ -21,18 +21,18 @@ export const skills = [
   },
   {
     id: "cloud",
-    title: { en: "Cloud & infrastructure", ru: "Облако и инфраструктура" },
-    tools: ["Yandex Cloud", "Terraform", "OpenTofu", "Ansible", "Packer", "Linux", "systemd"],
+    title: { en: "Infrastructure", ru: "Инфраструктура" },
+    tools: ["Terraform", "Ansible", "Linux", "systemd"],
   },
   {
     id: "metrics",
     title: { en: "Observability", ru: "Мониторинг" },
-    tools: ["Prometheus Stack", "Prometheus", "Grafana", "Alertmanager", "Loki", "Tempo", "VictoriaMetrics", "OpenTelemetry", "Sentry"],
+    tools: ["Prometheus", "Grafana", "Langfuse", "OpenSearch", "Alertmanager", "Loki", "Tempo", "VictoriaMetrics", "OpenTelemetry", "Sentry"],
   },
   {
     id: "network",
     title: { en: "Networking", ru: "Сети" },
-    tools: ["Nginx", "HAProxy", "DNS", "ExternalDNS", "Istio", "Linkerd"],
+    tools: ["LiteLLM", "Envoy AI Gateway", "Nginx", "HAProxy", "DNS", "ExternalDNS", "Istio"],
   },
   {
     id: "security",
@@ -42,6 +42,6 @@ export const skills = [
   {
     id: "database",
     title: { en: "Data & messaging", ru: "Данные и очереди" },
-    tools: ["PostgreSQL", "S3", "NFS", "Redis", "ClickHouse", "MinIO", "Kafka", "RabbitMQ", "Temporal"],
+    tools: ["PostgreSQL", "Qdrant", "S3", "NFS", "Redis", "ClickHouse", "MinIO", "Kafka", "RabbitMQ", "Temporal"],
   },
 ];

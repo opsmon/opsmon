@@ -10,7 +10,7 @@ if (process.argv[2] === "social") {
   });
   await page.goto("http://127.0.0.1:4173/opsmon/?lang=en&theme=dark");
   await page.addStyleTag({ content: `
-    .header-controls, #main-nav, .actions, .proof, .byline span:last-child, .hero-lead, .section { display: none; }
+    .header-controls, #main-nav, .actions, .hero-github, .byline span:last-child, .hero-lead, .section { display: none; }
     .site-header { border: 0; }
     .hero-inner { min-height: 554px; }
     .hero-copy { display: flex; flex-direction: column-reverse; }
