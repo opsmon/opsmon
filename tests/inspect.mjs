@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 const page = await browser.newPage();
 for (const lang of ["en", "ru"])
   for (const width of [360, 390, 768, 1024, 1440]) {

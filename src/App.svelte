@@ -8,9 +8,7 @@
   import Header from "./components/Header.svelte";
   import Hero from "./components/Hero.svelte";
   import ProjectShowcase from "./components/ProjectShowcase.svelte";
-  import AboutExperience from "./components/AboutExperience.svelte";
   import StackExplorer from "./components/StackExplorer.svelte";
-  import Contributions from "./components/Contributions.svelte";
   import Contact from "./components/Contact.svelte";
   import CommandPalette from "./components/CommandPalette.svelte";
   import NotFound from "./components/NotFound.svelte";
@@ -135,7 +133,7 @@
       'meta[property="og:description"]': description,
       'meta[name="twitter:title"]': title,
       'meta[name="twitter:description"]': description,
-      'meta[name="theme-color"]': nextTheme === "dark" ? "#08060f" : "#f7f4fc",
+      'meta[name="theme-color"]': nextTheme === "dark" ? "#0c0c0c" : "#fafafa",
       'meta[property="og:image:alt"]': dictionary.socialAlt,
       'meta[name="twitter:image:alt"]': dictionary.socialAlt,
       'meta[property="og:locale"]': lang === "ru" ? "ru_RU" : "en_US",
@@ -170,29 +168,19 @@
   <NotFound {d} {base} />
 {:else}
   <main id="top" tabindex="-1">
-    <Hero {d} {openPalette} />
+    <Hero {d} />
+    <StackExplorer {d} {language} />
     <ProjectShowcase {d} {language} />
-    <AboutExperience {d} />
-    <StackExplorer {d} />
-    <Contributions {d} {language} />
     <Contact {d} {copy} {copyState} />
   </main>
 {/if}
 <footer class="shell site-footer">
-  <a class="brand" href={base}>opsmon<span class="brand-dot">.</span></a><span
-    >© {new Date().getFullYear()} {d.name}</span
-  ><span>{d.footer}</span><button
+  <span>© {new Date().getFullYear()} {d.name}</span>
+  <button
     class="system-theme"
     on:click={useSystem}
     aria-pressed={followSystem}
     >{followSystem ? d.themeSystem : d.system}</button
   ><a href="#top">{d.back} ↑</a>
 </footer>
-<div class="sr-only" role="status">
-  {copyState === "success"
-    ? d.copied
-    : copyState === "failure"
-      ? d.copyFailed + " " + profile.email
-      : ""}
-</div>
 <CommandPalette bind:this={palette} {d} {commands} />

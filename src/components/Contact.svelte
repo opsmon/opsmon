@@ -1,42 +1,25 @@
 <script>
   import { profile } from "../data/profile.js";
-  import { reveal } from "../lib/reveal.js";
+  import Icon from "./Icon.svelte";
   export let d;
   export let copy;
   export let copyState;
 </script>
 
-<section
-  class="contact-section"
-  id="contact"
-  tabindex="-1"
-  aria-labelledby="contact-title"
-  use:reveal
->
-  <div class="shell contact-layout">
-    <div>
-      <p class="eyebrow"><span>05</span> / {d.sections.contact}</p>
-      <h2 id="contact-title">{d.contactTitle}</h2>
-      <p>{d.contact.text}</p>
-    </div>
+<section class="section shell" id="contact" tabindex="-1" aria-labelledby="contact-title">
+  <h2 id="contact-title">{d.sections.contact}</h2>
+  <div class="contact-layout">
     <div class="contact-actions">
-      <a class="email" href={"mailto:" + profile.email}
-        >{profile.email}<span aria-hidden="true">↗</span></a
-      ><button class="button secondary" on:click={copy}
-        >{d.copy}<span aria-hidden="true">⧉</span></button
-      >
-      <p class="copy-feedback">
-        {copyState === "success"
-          ? d.copied
-          : copyState === "failure"
-            ? d.copyFailed
-            : ""}
-      </p>
-      <div class="socials">
-        <a href={profile.github}>GitHub ↗</a><a href={profile.linkedin}
-          >LinkedIn ↗</a
-        ><a href="https://habr.com/ru/users/opsmon/">Habr ↗</a>
-      </div>
+      <a class="email" href={"mailto:" + profile.email}>{profile.email}</a>
+      <button class="icon-button" aria-label={d.copy} title={d.copy} on:click={copy}><Icon name="copy" /></button>
+    </div>
+    <div class="links">
+      <a href={profile.github}>GitHub<Icon name="external" size={14} /></a>
+      <a href={profile.linkedin}>LinkedIn<Icon name="external" size={14} /></a>
+      <a href="https://habr.com/ru/users/opsmon/">Habr<Icon name="external" size={14} /></a>
     </div>
   </div>
+  <p class="copy-feedback" role="status">
+    {copyState === "success" ? d.copied : copyState === "failure" ? d.copyFailed : ""}
+  </p>
 </section>

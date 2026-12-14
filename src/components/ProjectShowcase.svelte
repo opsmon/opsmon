@@ -1,26 +1,26 @@
 <script>
   import { projects } from "../data/projects.js";
-  import ProjectCard from "./ProjectCard.svelte";
-  import { reveal } from "../lib/reveal.js";
+  import { contributions } from "../data/contributions.js";
+  import Icon from "./Icon.svelte";
   export let d;
   export let language;
 </script>
 
-<section
-  class="section shell"
-  id="projects"
-  tabindex="-1"
-  aria-labelledby="projects-title"
-  use:reveal
->
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow"><span>01</span> / {d.sections.projects}</p>
-      <h2 id="projects-title">{d.projectsTitle}</h2>
+<section class="section shell" id="projects" tabindex="-1" aria-labelledby="projects-title">
+  <h2 id="projects-title">{d.sections.projects}</h2>
+  {#each projects as project}
+    <article class="project">
+      <h3><a href={project.demo}>{project.title}<Icon name="external" size={15} /></a></h3>
+      <p>{project.description[language]}</p>
+      <a class="source" href={project.github} aria-label={'GitHub · ' + project.title}>GitHub<Icon name="external" size={14} /></a>
+    </article>
+  {/each}
+  <div id="contributions" tabindex="-1">
+    <h3>{d.sections.contributions}</h3>
+    <div class="links">
+      {#each contributions as item}
+        <a href={item.url}>{item.title}<Icon name="external" size={14} /></a>
+      {/each}
     </div>
-    <p>{d.projectsIntro}</p>
-  </div>
-  <div class="project-grid">
-    {#each projects as project}<ProjectCard {project} {d} {language} />{/each}
   </div>
 </section>

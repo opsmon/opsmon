@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#08060f" />
+    <meta name="theme-color" content="#0c0c0c" />
     <meta
       name="description"
-      content="DevOps Engineer focused on Kubernetes, CI/CD, observability, infrastructure automation and practical MLOps projects."
+      content="I build ML pipelines, deploy models to Kubernetes and monitor data quality."
     />
     <meta property="og:locale" content="en_US" />
     <script>
@@ -43,7 +43,7 @@
         );
 
         document.querySelector('meta[name="theme-color"]').content =
-          theme === "dark" ? "#08060f" : "#f7f4fc";
+          theme === "dark" ? "#0c0c0c" : "#fafafa";
         window.__opsmonPreferences = {
           system:
             !["dark", "light"].includes(params.get("theme")) &&
@@ -53,11 +53,11 @@
     </script>
     <style>
       html[data-theme="dark"] {
-        background: #08060f;
+        background: #0c0c0c;
         color-scheme: dark;
       }
       html[data-theme="light"] {
-        background: #f7f4fc;
+        background: #fafafa;
         color-scheme: light;
       }
     </style>
@@ -65,10 +65,10 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://opsmon.github.io/opsmon/" />
 
-    <meta property="og:title" content="Sergey Frolov - DevOps Engineer" />
+    <meta property="og:title" content="Sergey Frolov — MLOps Engineer" />
     <meta
       property="og:description"
-      content="DevOps Engineer focused on Kubernetes, CI/CD, observability, infrastructure automation and practical MLOps projects."
+      content="I build ML pipelines, deploy models to Kubernetes and monitor data quality."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://opsmon.github.io/opsmon/" />
@@ -80,24 +80,24 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="opsmon — Reliable systems. Clear thinking. Sergey Frolov, DevOps Engineer."
+      content="Sergey Frolov — MLOps Engineer · opsmon"
     />
     <meta
       name="twitter:image:alt"
-      content="opsmon — Reliable systems. Clear thinking. Sergey Frolov, DevOps Engineer."
+      content="Sergey Frolov — MLOps Engineer · opsmon"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sergey Frolov - DevOps Engineer" />
+    <meta name="twitter:title" content="Sergey Frolov — MLOps Engineer" />
     <meta
       name="twitter:description"
-      content="DevOps Engineer focused on Kubernetes, CI/CD, observability, infrastructure automation and practical MLOps projects."
+      content="I build ML pipelines, deploy models to Kubernetes and monitor data quality."
     />
     <meta
       name="twitter:image"
       content="https://opsmon.github.io/opsmon/assets/social-preview.png"
     />
 
-    <title>Sergey Frolov - DevOps Engineer</title>
+    <title>Sergey Frolov — MLOps Engineer</title>
     <link
       rel="alternate"
       hreflang="en"
@@ -119,14 +119,17 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Sergey Frolov",
-        "jobTitle": "DevOps Engineer",
+        "jobTitle": "MLOps Engineer",
         "url": "https://opsmon.github.io/opsmon/",
-        "image": "https://avatars.githubusercontent.com/u/167893183?v=4",
+        "image": "https://opsmon.github.io/opsmon/assets/avatar.jpg",
         "sameAs": [
           "https://github.com/opsmon",
           "https://www.linkedin.com/in/opsmon/"
         ],
         "knowsAbout": [
+          "MLOps",
+          "MLflow",
+          "KServe",
           "Kubernetes",
           "Platform Engineering",
           "CI/CD",
@@ -134,7 +137,6 @@
           "Observability",
           "Infrastructure Automation",
           "Developer Experience",
-          "MLOps",
           "AIOps"
         ]
       }

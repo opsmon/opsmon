@@ -1,6 +1,6 @@
 <script>
   import { onMount, tick } from "svelte";
-  import { sectionIds } from "../lib/navigation.js";
+  import Icon from "./Icon.svelte";
   export let d;
   export let language;
   export let theme;
@@ -12,7 +12,7 @@
   let menuOpen = false,
     menuButton,
     active = "top";
-  const links = ["projects", "about", "experience", "skills", "contact"];
+  const links = ["skills", "projects", "contact"];
   export function closeMenu() {
     menuOpen = false;
   }
@@ -32,27 +32,29 @@
   function navigate(event, id) {
     event.preventDefault();
     menuOpen = false;
+    active = id;
     go(id);
   }
   onMount(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting)
-            active = e.target.classList.contains("hero") ? "top" : e.target.id;
-        }
-      },
-      { rootMargin: "-90px 0px -55% 0px", threshold: 0 },
-    );
-    sectionIds.forEach((id) => {
-      const el =
-        id === "top"
-          ? document.querySelector(".hero")
-          : document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const sections = links.map(id => document.getElementById(id)).filter(Boolean);
+    function updateActive() {
+      const bottom = window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = sections.filter(section => section.getBoundingClientRect().top <= 100).at(-1);
+      // On tall screens multiple destinations can share the last scroll position.
+      const target = sections.find(section => `#${section.id}` === location.hash &&
+        section.getBoundingClientRect().top >= 0);
+      active = bottom && sections.length ? target?.id || "contact" : current?.id || "top";
+    }
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    window.addEventListener("hashchange", updateActive);
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+      window.removeEventListener("hashchange", updateActive);
+    };
   });
 </script>
 
@@ -62,15 +64,13 @@
     <a
       class="brand"
       href={base + "#top"}
-      aria-label={"opsmon. — " + d.brand.aria}
+      aria-label={"opsmon — " + d.brand.aria}
       aria-current={active === "top" ? "location" : undefined}
       on:click={(e) => navigate(e, "top")}
-      ><svg viewBox="0 0 32 32" aria-hidden="true"
-        ><path
-          d="M5 21V11L13 6l8 5v10l-8 5-8-5Zm8-5 8-5m-8 5v10m8-15 6-4v15l-6 4"
-        /></svg
-      ><span>opsmon<span class="brand-dot">.</span></span></a
     >
+      <img src={base + "assets/favicon.svg"} width="32" height="32" alt="" />
+      opsmon
+    </a>
     <nav id="main-nav" class:open={menuOpen} aria-label={d.nav.aria}>
       {#each links as id}<a
           href={base + "#" + id}
@@ -83,7 +83,7 @@
         class="palette-trigger"
         on:click={openPalette}
         aria-label={d.palette}
-        ><span aria-hidden="true">⌕</span><kbd>K</kbd></button
+        ><Icon name="search" /></button
       >
       <button
         class="language-button"
@@ -96,7 +96,7 @@
         aria-label={d.controls.theme}
         title={theme === "dark" ? d.themeDark : d.themeLight}
         on:click={toggleTheme}
-        ><span aria-hidden="true">{theme === "dark" ? "☾" : "☼"}</span></button
+        ><Icon name={theme === "dark" ? "sun" : "moon"} /></button
       >
       <button
         class="menu-button"
@@ -105,7 +105,7 @@
         aria-controls="main-nav"
         aria-label={d.nav.menu}
         on:click={toggleMenu}
-        ><span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button
+        ><Icon name={menuOpen ? "close" : "menu"} size={23} /></button
       >
     </div>
   </div>

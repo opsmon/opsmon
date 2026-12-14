@@ -1,55 +1,28 @@
 <script>
   import { skills } from "../data/skills.js";
-  import { reveal } from "../lib/reveal.js";
+  import Icon from "./Icon.svelte";
   export let d;
-  let selected = 0;
-  $: group = skills[selected];
-  $: primary = group.primary || group.items.slice(0, 3);
-  $: rest = group.primary ? group.items : group.items.slice(3);
+  export let language;
+  let expanded = false;
 </script>
 
-<section
-  class="section shell"
-  id="skills"
-  tabindex="-1"
-  aria-labelledby="skills-title"
-  use:reveal
->
+<section class="section shell" id="skills" tabindex="-1" aria-labelledby="skills-title">
   <div class="section-heading">
-    <div>
-      <p class="eyebrow"><span>03</span> / {d.sections.skills}</p>
-      <h2 id="skills-title">{d.skills.title}</h2>
-    </div>
+    <h2 id="skills-title">{d.sections.skills}</h2>
+    <button class="more" aria-expanded={expanded} aria-controls="tools" on:click={() => (expanded = !expanded)}>
+      {expanded ? d.less : d.more}<Icon name="chevron" size={16} />
+    </button>
   </div>
-  <div class="stack-layout">
-    <div class="stack-selector" role="group" aria-label={d.sections.skills}>
-      {#each skills as skill, i}<button
-          aria-pressed={selected === i}
-          aria-controls="stack-detail"
-          on:click={() => (selected = i)}
-          ><span class="mono">0{i + 1}</span>{d.skillNames[i]}<span
-            aria-hidden="true">{selected === i ? "↗" : "+"}</span
-          ></button
-        >{/each}
-    </div>
-    <div
-      class="stack-detail"
-      id="stack-detail"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      <p class="eyebrow">{group.direction ? d.exploreNote : d.primaryTools}</p>
-      <h3>{d.skillNames[selected]}</h3>
-      <p>{d.skillDescriptions[selected]}</p>
-      <div class="primary-tools">
-        {#each primary as tool}<span>{tool}</span>{/each}
+  <div class="stack" id="tools">
+    {#each skills as skill}
+      <div>
+        <h3><Icon name={skill.id} size={22} />{skill.title[language]}</h3>
+        <ul>
+          {#each expanded ? [...skill.tools, ...skill.more] : skill.tools as tool}
+            <li>{tool}</li>
+          {/each}
+        </ul>
       </div>
-      {#key selected}<details>
-          <summary>{d.allTools}<span aria-hidden="true">+</span></summary>
-          <div class="tags">
-            {#each rest as tool}<span>{tool}</span>{/each}
-          </div>
-        </details>{/key}
-    </div>
+    {/each}
   </div>
 </section>

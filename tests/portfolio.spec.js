@@ -1,35 +1,35 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const url = "/opsmon/?lang=en&theme=dark";
-test("map selection, complete stack groups, and inline disclosure preserve links", async ({
-  page,
-}) => {
+test("MLOps profile, visible core stack, additional tools and project links", async ({ page }) => {
   await page.goto(url);
-  const node = page.getByRole("button", { name: /MLOps exploration/ }).first();
-  await node.focus();
-  await page.keyboard.press("Enter");
-  await expect(node).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#map-detail")).toContainText("AIOps experiments");
-  const article = page.locator(".lead-project");
-  await article.locator("summary").click();
-  await expect(article.locator("details")).toHaveAttribute("open", "");
-  await expect(
-    article.getByRole("link", { name: "Open project" }),
-  ).toBeVisible();
-  await expect(article.locator("details")).toContainText("Engineers need");
-  for (const name of [
-    "Infrastructure",
-    "Delivery & automation",
-    "Observability",
-    "Systems & security",
-    "Data & messaging",
-    "MLOps exploration",
+  await expect(page).toHaveTitle(/MLOps Engineer/);
+  await expect(page.locator(".hero .role")).toHaveText("MLOps Engineer");
+  await expect(page.locator(".portrait img")).toHaveJSProperty("naturalWidth", 460);
+  const stack = page.locator("#skills");
+  for (const tool of [
+    "Python", "Git", "Docker", "Docker Compose", "FastAPI", "MLflow",
+    "ClearML", "S3", "Yandex Cloud", "Prometheus Stack", "Evidently",
+    "Great Expectations", "Airflow", "PostgreSQL", "Linux", "GitLab CI",
+    "CI/CD", "NFS", "KServe",
   ]) {
-    await page.locator(".stack-selector").getByRole("button", { name }).click();
-    await expect(page.locator("#stack-detail h3")).toHaveText(name);
+    await expect(stack.getByText(tool, { exact: true })).toBeVisible();
   }
-  await page.locator("#stack-detail summary").click();
-  await expect(page.locator("#stack-detail")).toContainText("KServe");
+  const expand = stack.getByRole("button");
+  await expand.focus();
+  await page.keyboard.press("Enter");
+  await expect(expand).toHaveAttribute("aria-expanded", "true");
+  await expect(stack.getByText("Kubeflow")).toBeVisible();
+  await page.getByRole("button", { name: /Choose language/ }).click();
+  await expect(page).toHaveTitle(/MLOps-инженер/);
+  await expect(expand).toHaveText("Свернуть");
+  await expand.click();
+  await expect(stack.getByText("Kubeflow")).toHaveCount(0);
+  for (const repo of ["kubectl-cheatsheet", "setup", "travel"]) {
+    for (const href of [`https://opsmon.github.io/${repo}/`, `https://github.com/opsmon/${repo}`]) {
+      await expect(page.locator(`#projects a[href="${href}"]`)).toBeVisible();
+    }
+  }
 });
 test("palette keyboard navigation, Escape, focus return, bilingual search and actions", async ({
   page,
@@ -170,9 +170,9 @@ test("mobile navigation closes on Escape/navigation and yields to palette", asyn
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await menu.click();
-  await page.locator("#main-nav").getByRole("link", { name: "About" }).click();
+  await page.locator("#main-nav").getByRole("link", { name: "Stack" }).click();
   await expect(menu).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("#about")).toBeFocused();
+  await expect(page.locator("#skills")).toBeFocused();
   await menu.click();
   await page
     .getByRole("button", { name: "Quick navigation", exact: true })
@@ -208,7 +208,7 @@ for (const lang of ["en", "ru"])
           failed.push(res.url());
       });
       await page.goto(`/opsmon/?lang=${lang}&theme=${theme}`);
-      for (const width of [360, 390, 768, 1024, 1440]) {
+      for (const width of [320, 360, 390, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 800 });
         await expect(page.locator("html")).toHaveAttribute("lang", lang);
         expect(
@@ -276,13 +276,13 @@ test("bootstrap paints resolved preferences before the application loads", async
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     "content",
-    "#08060f",
+    "#0c0c0c",
   );
   expect(
     await page
       .locator("html")
       .evaluate((el) => getComputedStyle(el).backgroundColor),
-  ).toBe("rgb(8, 6, 15)");
+  ).toBe("rgb(12, 12, 12)");
 });
 
 test("unavailable storage object and non-Mac shortcut remain usable", async ({
