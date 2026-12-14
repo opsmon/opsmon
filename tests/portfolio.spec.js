@@ -96,6 +96,20 @@ test("native modal confines Tab and restores focus without executing on typing",
     page.getByRole("button", { name: "Quick navigation", exact: true }),
   ).toBeFocused();
 });
+test.describe("English default", () => {
+  test.use({ locale: "ru-RU" });
+  test("a Russian browser opens in English and keeps a manual language choice", async ({ page }) => {
+    await page.goto("/opsmon/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("h1")).toHaveText("Sergey Frolov");
+    await page.getByRole("button", { name: /Choose language/ }).click();
+    await page.reload();
+    await expect(page.locator("h1")).toHaveText("Сергей Фролов");
+    await page.goto("/opsmon/?lang=en");
+    await expect(page.locator("h1")).toHaveText("Sergey Frolov");
+  });
+});
+
 test("preferences bootstrap, rejected values, query synchronization, blocked storage and system updates", async ({
   page,
 }) => {

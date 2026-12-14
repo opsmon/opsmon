@@ -4,6 +4,8 @@ The Russian and English pages introduce Sergey Frolov as an MLOps engineer.
 The original GitHub avatar is bundled at `public/assets/avatar.jpg`. The moon
 mark, night sky and monochrome portrait share a dark background in both themes.
 The rest of the page follows the saved or system theme.
+Language selection uses the URL first, then a saved choice, then English
+regardless of browser locale.
 
 - `src/i18n/index.js` contains page copy. Keep the English metadata in
   `index.html` in sync for crawlers that skip JavaScript.

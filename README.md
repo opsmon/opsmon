@@ -4,6 +4,8 @@
 
 **Sergey · MLOps Engineer**
 
+<img src="docs/profile/typing.gif" width="320" alt="Building ML pipelines, deploying models and monitoring data quality">
+
 [![Website](docs/profile/website.svg)](https://opsmon.github.io/opsmon/)
 [![LinkedIn](docs/profile/linkedin.svg)](https://www.linkedin.com/in/opsmon/)
 [![Habr](docs/profile/habr.svg)](https://habr.com/ru/users/opsmon/)

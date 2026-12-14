@@ -35,12 +35,7 @@
           matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
         );
         document.documentElement.dataset.theme = theme;
-        document.documentElement.lang = choose(
-          "lang",
-          ["en", "ru"],
-          "language",
-          navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en",
-        );
+        document.documentElement.lang = choose("lang", ["en", "ru"], "language", "en");
 
         document.querySelector('meta[name="theme-color"]').content =
           theme === "dark" ? "#0c0c0c" : "#fafafa";
