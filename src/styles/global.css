@@ -54,7 +54,6 @@ svg { flex: none; }
 }
 .header-inner { height: calc(var(--header) - 1px); }
 .brand { gap: 9px; font-size: 24px; font-weight: 680; letter-spacing: -.055em; }
-[data-theme="light"] .brand img { filter: invert(1); }
 #main-nav {
   gap: clamp(22px, 3vw, 42px);
   color: var(--muted);
@@ -252,7 +251,7 @@ h3 { font-size: 18px; line-height: 1.36; letter-spacing: -.025em; font-weight: 5
 @media screen and (max-width: 740px) {
   :root { --header: 64px; }
   .brand { font-size: 21px; gap: 6px; }
-  .brand img { width: 27px; height: 27px; }
+  .brand-mark { width: 27px; height: 27px; }
   .header-controls { gap: 0; margin-right: -8px; }
   .header-controls .menu-button { display: grid; }
   #main-nav {

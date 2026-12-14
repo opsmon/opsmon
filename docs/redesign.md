@@ -47,7 +47,10 @@ npm run build
 Regenerate both A4 profiles when changing the public content. The download
 links use the current page language. The print stylesheet shares the page
 content and preserves direct links to talks, projects and contacts.
-Star animation is disabled when reduced motion is requested.
+The laptop glow is positioned relative to the original square avatar.
+If you change the artwork, check the coordinates in `src/styles/motion.css`.
+With reduced motion enabled the glow stays still and transitions are disabled.
+Browsers without View Transitions switch themes immediately.
 
 The screenshots in `docs/screenshots/final-*` cover desktop and mobile.
 The 1200×630 social preview is rendered from the English hero.

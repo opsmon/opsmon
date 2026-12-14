@@ -68,7 +68,10 @@
       aria-current={active === "top" ? "location" : undefined}
       on:click={(e) => navigate(e, "top")}
     >
-      <img src={base + "assets/favicon.svg"} width="32" height="32" alt="" />
+      <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path class="crescent" d="M15 3a13 13 0 1 0 14 16A11 11 0 0 1 15 3Z" />
+        <path class="spark" d="M23 2q.8 6.2 7 7-6.2.8-7 7-.8-6.2-7-7 6.2-.8 7-7" />
+      </svg>
       opsmon
     </a>
     <nav id="main-nav" class:open={menuOpen} aria-label={d.nav.aria}>
@@ -92,7 +95,7 @@
         >{language.toUpperCase()}</button
       >
       <button
-        class="icon-button"
+        class="icon-button theme-switch"
         aria-label={d.controls.theme}
         title={theme === "dark" ? d.themeDark : d.themeLight}
         on:click={toggleTheme}

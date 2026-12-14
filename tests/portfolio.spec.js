@@ -377,3 +377,48 @@ test("downloadable profile follows language and stars respect reduced motion", a
     if (lang === "EN") await page.getByRole("button", { name: /Choose language/ }).click();
   }
 });
+
+test("logo and laptop animations respect motion preferences on desktop and mobile", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(url);
+  const spark = page.locator(".brand-mark .spark");
+  const glow = () => page.locator(".portrait").evaluate((node) => {
+    const style = getComputedStyle(node, "::after");
+    return {
+      name: style.animationName,
+      x: parseFloat(style.left) / node.clientWidth,
+      y: parseFloat(style.top) / node.clientHeight,
+    };
+  });
+  await expect(spark).toHaveCSS("animation-name", "starlight");
+  await page.locator(".brand").hover();
+  await expect(spark).toHaveCSS("animation-name", "spin-star");
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const { name, x, y } = await glow();
+    expect(name).toBe("breathe");
+    expect(x).toBeCloseTo(131 / 460);
+    expect(y).toBeCloseTo(389 / 460);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(spark).toHaveCSS("animation-name", "none");
+  expect((await glow()).name).toBe("none");
+  await page.locator(".theme-switch").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue("--eclipse-center"))).toBe("");
+});
+
+test("theme switch works with and without a circular view transition", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(url);
+  const supported = await page.evaluate(() => !!document.startViewTransition);
+  const toggle = page.locator(".theme-switch");
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  if (supported) {
+    await expect(page.locator("html")).toHaveCSS("--eclipse-center", /px .*px/);
+    await page.evaluate(() => Object.defineProperty(document, "startViewTransition", { value: undefined }));
+  }
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});

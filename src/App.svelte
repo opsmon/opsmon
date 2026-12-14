@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { profile } from "./data/profile.js";
   import { projects } from "./data/projects.js";
   import { dictionaries } from "./i18n/index.js";
@@ -17,6 +17,7 @@
   import NotFound from "./components/NotFound.svelte";
   import "./styles/tokens.css";
   import "./styles/global.css";
+  import "./styles/motion.css";
   import "./styles/print.css";
   const base = import.meta.env.BASE_URL;
   let language = document.documentElement.lang === "ru" ? "ru" : "en";
@@ -84,9 +85,22 @@
     persist("lang", value);
   }
   function toggleTheme() {
-    theme = theme === "dark" ? "light" : "dark";
-    followSystem = false;
-    persist("theme", theme);
+    const applyTheme = () => {
+      theme = theme === "dark" ? "light" : "dark";
+      followSystem = false;
+      persist("theme", theme);
+      return tick();
+    };
+    const button = document.querySelector(".theme-switch");
+    if (!button || !document.startViewTransition ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return applyTheme();
+    }
+    const { x, y, width, height } = button.getBoundingClientRect();
+    document.documentElement.style.setProperty(
+      "--eclipse-center", `${x + width / 2}px ${y + height / 2}px`,
+    );
+    document.startViewTransition(applyTheme);
   }
   function useSystem() {
     resetTheme();
