@@ -19,7 +19,6 @@ export const talks = [
       en: "From open source contribution to company rollout",
       ru: "От вклада в open source до внедрения в компании",
     },
-    url: "https://www.youtube.com/watch?v=ujaSxmIdkZk&t=1427s",
-    timestamp: "23:47",
+    url: "https://www.youtube.com/watch?v=ujaSxmIdkZk",
   },
 ];

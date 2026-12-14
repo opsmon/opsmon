@@ -29,7 +29,7 @@
         <p class="subtitle">{talk.subtitle[language]}</p>
         <div class="talk-actions">
           <span><Icon name={talk.speaker ? "external" : "play"} size={15} />
-            {talk.speaker ? d.talkPage : d.watch + " " + talk.timestamp}
+            {talk.speaker ? d.talkPage : d.video}
           </span>
           {#if talk.speaker}
             <a href={talk.speaker}>{d.speakerPage}</a>

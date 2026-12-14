@@ -28,7 +28,7 @@ export const dictionaries = {
     speaker: "DevOops 2026 speaker",
     speakerPage: "Speaker profile",
     talkPage: "View talk",
-    watch: "Watch from",
+    video: "Video",
     copy: "Copy email",
     copied: "Email copied.",
     copyFailed:
@@ -83,7 +83,7 @@ export const dictionaries = {
     speaker: "Спикер DevOops 2026",
     speakerPage: "Профиль спикера",
     talkPage: "К докладу",
-    watch: "Смотреть с",
+    video: "Видео",
     copy: "Скопировать email",
     copied: "Email скопирован.",
     copyFailed:

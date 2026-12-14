@@ -332,7 +332,7 @@ test("active navigation returns to the introduction after scrolling back", async
   await expect(page.locator("#main-nav [aria-current]")).toHaveCount(0);
 });
 
-test("talks, time-coded recording and searchable technologies", async ({ page }) => {
+test("talks, full recording and searchable technologies", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(url);
   await page.getByRole("link", { name: "DevOops 2026 speaker" }).click();
@@ -345,8 +345,9 @@ test("talks, time-coded recording and searchable technologies", async ({ page })
     "href", /devoops.ru\/archive\/2026\/talks\/20010666-/,
   );
   await expect(links.getByText("IncidentGPT in practice")).toHaveAttribute(
-    "href", "https://www.youtube.com/watch?v=ujaSxmIdkZk&t=1427s",
+    "href", "https://www.youtube.com/watch?v=ujaSxmIdkZk",
   );
+  await expect(links.locator(".talk-actions").last()).toHaveText("Video");
   for (const [term, id] of [["ClearML", "skills"], ["Флант", "talks"]]) {
     await page.getByRole("button", { name: "Quick navigation" }).click();
     await page.getByRole("textbox").fill(term);
