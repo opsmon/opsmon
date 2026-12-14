@@ -1,4 +1,5 @@
 <script>
+  import BrandMark from "./BrandMark.svelte";
   import { onMount, tick } from "svelte";
   import Icon from "./Icon.svelte";
   export let d;
@@ -68,10 +69,7 @@
       aria-current={active === "top" ? "location" : undefined}
       on:click={(e) => navigate(e, "top")}
     >
-      <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-        <path class="crescent" d="M15 3a13 13 0 1 0 14 16A11 11 0 0 1 15 3Z" />
-        <path class="spark" d="M23 2q.8 6.2 7 7-6.2.8-7 7-.8-6.2-7-7 6.2-.8 7-7" />
-      </svg>
+      <BrandMark />
       opsmon
     </a>
     <nav id="main-nav" class:open={menuOpen} aria-label={d.nav.aria}>

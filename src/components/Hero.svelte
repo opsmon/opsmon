@@ -12,10 +12,7 @@
       <span class="meteor"></span>
     </div>
     <div class="hero-copy">
-      <div class="byline">
-        <span class="role">{d.role}</span>
-        <span>{d.experience}</span>
-      </div>
+      <p class="role">{d.role}</p>
       <h1 id="hero-title">{d.name}</h1>
       <p class="hero-lead" id="experience">{d.intro}</p>
       <div class="actions">

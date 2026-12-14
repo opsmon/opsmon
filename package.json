@@ -9,7 +9,11 @@
     "preview": "vite preview --host 127.0.0.1",
     "check": "svelte-check --fail-on-warnings && node --test tests/*.test.mjs",
     "test": "playwright test",
-    "screenshots": "node tests/capture.mjs final"
+    "screenshots": "node tests/capture.mjs final",
+    "brand:dev": "vite --config brand/vite.config.js --host 127.0.0.1",
+    "brand:build": "vite build --config brand/vite.config.js",
+    "brand:check": "npm run brand:build && node brand/verify.mjs",
+    "brand:export": "npm run brand:build && node brand/verify.mjs --export"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

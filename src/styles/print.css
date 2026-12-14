@@ -18,7 +18,7 @@
   .hero { color: #111; background: none; border-width: 2px; }
   .hero-inner { grid-template-columns: 1fr 30mm; min-height: 0; padding-bottom: 4mm; }
   .hero-copy { padding: 0; }
-  .role, .byline, .hero-lead { font-size: 11pt; color: #222; }
+  .role, .hero-lead { font-size: 11pt; color: #222; }
   .role::before { display: none; }
   h1 { font-size: 30pt; margin: 5pt 0; }
   .hero-lead { max-width: 94%; line-height: 1.4; }
